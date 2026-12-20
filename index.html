@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
+  <title>Redirecting...</title>
+  <script>
+    const destination = new URL(
+      '/tools' + window.location.pathname.replace(/\/$/, ''),
+      'https://whostacking.github.io'
+    );
+
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+
+    window.location.replace(destination.href);
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a id="redirect" href="#">the new website</a>...</p>
+  <script>
+    document.getElementById('redirect').href = destination.href;
+  </script>
+</body>
+</html>
